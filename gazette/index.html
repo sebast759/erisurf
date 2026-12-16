@@ -234,6 +234,13 @@ summary.headline::-webkit-details-marker{display:none}
 .hb .pd{font-size:13px;color:var(--ink2);text-decoration:none;white-space:nowrap;margin:0}
 .hb .pd-1{color:var(--ink);font-weight:600}
 .hb .pd .pd-n{color:var(--muted);font-weight:400;margin:0}
+/* 16 Dec 2026 (his ask): the medals' tiny digits did not read as a ranking;
+   a round gold / silver / bronze badge with a big bold 1-2-3 instead */
+.hb .pd .pd-n{display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;font-size:13px;font-weight:800;line-height:1;
+  color:#1f2937;vertical-align:-4px;margin:0 3px 0 0;box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.hb .pd .pd-r1{background:#f5c542}.hb .pd .pd-r2{background:#cfd5dd}.hb .pd .pd-r3{background:#d99a5e}
+.hb .pd{line-height:26px}
 .hb .pd .stars{font-size:12.5px;margin:0 0 0 2px;letter-spacing:0}
 .hb .pd:hover{color:#0891b2}
 .lcam[id]{scroll-margin-top:12px}

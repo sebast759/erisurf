@@ -322,6 +322,14 @@ summary.headline.hb:hover .hb-more{color:#0891b2}
 .olc-m{font-size:15px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
 .olc-i{font-size:11.5px;color:var(--ink2)}
 .ol-na{font-size:12px;color:var(--muted);margin:2px 0 6px}
+/* 16 Dec 2026: outlook cards inside the banner, cue on its own row after */
+.hb .ol{display:block;flex-basis:100%;padding:8px 0 0;font-size:inherit;color:inherit;margin:0}
+.hb .ol span{margin:0}
+.hb .ol .ol-hd{display:flex}.hb .ol .ol-na{display:block}.hb .ol .ol-na[hidden]{display:none}
+.hb .ol-cards[hidden]{display:none}
+.hb .hb-morerow{justify-content:center;margin-top:6px}
+.hb .hb-morerow .hb-more{margin:0}
+.ol-tide{padding-top:4px}
 .tidec-t[hidden]{display:none}
 .tidec-t{font-size:10px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);margin:7px 0 0;line-height:1.2}
@@ -488,7 +496,7 @@ h2.pc-h{font-size:20px;margin-top:8px}
 </style>
 <h1>Logs</h1>
 <p class="sub">Whether each planned report went out, and the raw logs.
-Updated with every report &middot; Wed 16 Dec 11:00.
+Updated with every report &middot; Wed 16 Dec 11:03.
 Power cuts have their own page: <a href="power.html">Power outage</a>.</p>
 <h2>Report runs, last 14 days</h2>
 <div class="st-kpis"><div class="st-kpi"><b class="st-ok">66/67</b><span>runs ok, last 14 days</span></div><div class="st-kpi"><b class="">0</b><span>sent with missing data</span></div><div class="st-kpi"><b class="">0</b><span>missed or failed</span></div><div class="st-kpi"><b class="">Wed 16 Dec 11:00</b><span>last check-in of the PC</span></div></div>

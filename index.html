@@ -510,7 +510,9 @@ var TZ='Europe/Lisbon',H=3600e3,
 function hm(ms){return ft.format(ms)}
 function nextDay(k){var a=k.split('-');return new Date(Date.UTC(+a[0],a[1]-1,+a[2]+1)).toISOString().slice(0,10)}
 var WW=['Poor','Fair','Clean'];
-function spot(){var st=document.documentElement.dataset.state||'live',
+// 16 Dec 2026 (his call): the cards describe Ribeira, the reference spot,
+// whatever the banner names; another spot only when Ribeira has no series
+function spot(){if(D.Ribeira)return 'Ribeira';var st=document.documentElement.dataset.state||'live',
  s=st==='live'?r.dataset.spotLive:r.dataset.spotFc;
  if(D[s])return s;for(var k in D)return k;return null}
 function horizon(now){var k=fd.format(now),s=sun[k];if(!s)return null;
@@ -572,10 +574,11 @@ function set(el,a){var c=o.querySelector('.olc-'+el),n=o.clientWidth<440&&a.leng
  c.children[1].title=a[0];c.children[2].title=a[1]}
 function cards(now){var hz=horizon(now),s=spot(),d=s&&D[s],hd=o.querySelector('.ol-hd'),
  na=o.querySelector('.ol-na'),cs=o.querySelector('.ol-cards');
- var lbl=hz&&hz.tom?"Tomorrow's outlook":"Today's outlook";
+ // 16 Dec 2026 (his wording): "Today until sunset (17:16)"; the spot name
+ // and the bare "until" read as noise
+ var lbl=hz&&hz.tom?'Tomorrow, sunrise to sunset':'Today until sunset'+(hz&&hz.b?' ('+hm(hz.b)+')':'');
  var R=(d&&hz&&hz.b)?d.r.filter(function(x){return x[0]*1e3>=hz.a-1800e3&&x[0]*1e3<=hz.b}):[];
- hd.innerHTML='<span class="ol-t">'+lbl+'</span>'+(s?'<span class="ol-s">'+s+'</span>':'')
-  +(hz&&hz.b?'<span class="ol-s">'+(hz.tom?hm(hz.a)+'–':'until ')+hm(hz.b)+'</span>':'');
+ hd.innerHTML='<span class="ol-t">'+lbl+'</span>'+(s&&s!=='Ribeira'?'<span class="ol-s">'+s+'</span>':'');
  if(R.length<2){cs.hidden=true;na.hidden=false;
   na.textContent=(hz&&hz.tom?"Tomorrow's":"Today's")+' forecast unavailable';return}
  cs.hidden=false;na.hidden=true;var all=hz.tom?'all day':'till dark';
